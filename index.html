@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberAware — Awareness spielerisch lernen</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-nav="home">
+      <span class="logo">🛡️</span>
+      <span class="brand-name">CyberAware</span>
+    </div>
+    <nav class="main-nav">
+      <button class="nav-btn" data-nav="home">Start</button>
+      <button class="nav-btn" data-nav="games">Spielen</button>
+      <button class="nav-btn" data-nav="achievements">Erfolge</button>
+      <button class="nav-btn" data-nav="profile">Profil</button>
+    </nav>
+    <div class="user-stats">
+      <div class="stat">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="stat-level">1</span>
+      </div>
+      <div class="stat xp-stat">
+        <span class="stat-label">XP</span>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+        <span class="stat-value" id="stat-xp">0 / 100</span>
+      </div>
+      <div class="stat streak-stat" title="Tages-Streak">
+        <span class="stat-label">🔥</span>
+        <span class="stat-value" id="stat-streak">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-root"></main>
+
+  <div id="toast-root" class="toast-root"></div>
+
+  <template id="tpl-home">
+    <section class="hero">
+      <div class="hero-inner">
+        <h1>Werde zum <span class="accent">Security-Champion</span>.</h1>
+        <p class="tagline">
+          Lerne spielerisch, wie du Phishing, schwache Passwörter und Social Engineering erkennst.
+          Sammle XP, steige auf, schalte Abzeichen frei.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary lg" data-nav="games">Jetzt spielen</button>
+          <button class="btn ghost lg" data-nav="profile">Mein Fortschritt</button>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card c1">🎣<div>Phishing erkennen</div></div>
+        <div class="hero-card c2">🔐<div>Starke Passwörter</div></div>
+        <div class="hero-card c3">🧠<div>Awareness Quiz</div></div>
+        <div class="hero-card c4">🎭<div>Szenarien meistern</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Deine Mission</h2>
+      <div class="mission-grid">
+        <div class="mission-tile">
+          <div class="mission-icon">🏆</div>
+          <h3>Aufsteigen</h3>
+          <p>Jede richtige Antwort gibt XP. Erreiche neue Level und beweise dein Wissen.</p>
+        </div>
+        <div class="mission-tile">
+          <div class="mission-icon">🎖️</div>
+          <h3>Abzeichen sammeln</h3>
+          <p>Für besondere Leistungen schaltest du Achievements frei.</p>
+        </div>
+        <div class="mission-tile">
+          <div class="mission-icon">🔥</div>
+          <h3>Streak halten</h3>
+          <p>Spiele jeden Tag, um deinen Streak zu behalten und Boni zu erhalten.</p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-games">
+    <section class="section">
+      <h2>Wähle ein Spiel</h2>
+      <p class="section-sub">Vier Modi, ein Ziel: sichereres Verhalten im digitalen Alltag.</p>
+      <div class="games-grid">
+        <article class="game-card" data-game="phishing">
+          <div class="game-emoji">🎣</div>
+          <h3>Phishing-Detektiv</h3>
+          <p>E-Mail echt oder Fake? Entscheide schnell und sammle Punkte.</p>
+          <div class="game-meta">
+            <span class="chip">Leicht – Mittel</span>
+            <span class="chip">+15 XP / Runde</span>
+          </div>
+          <button class="btn primary">Starten</button>
+        </article>
+        <article class="game-card" data-game="password">
+          <div class="game-emoji">🔐</div>
+          <h3>Passwort-Schmiede</h3>
+          <p>Baue ein Passwort, das den Live-Crack-Test übersteht.</p>
+          <div class="game-meta">
+            <span class="chip">Mittel</span>
+            <span class="chip">+20 XP / Runde</span>
+          </div>
+          <button class="btn primary">Starten</button>
+        </article>
+        <article class="game-card" data-game="quiz">
+          <div class="game-emoji">🧠</div>
+          <h3>Awareness Quiz</h3>
+          <p>Multiple Choice: Wie sicher ist dein Grundwissen wirklich?</p>
+          <div class="game-meta">
+            <span class="chip">Alle Stufen</span>
+            <span class="chip">+10 XP / Antwort</span>
+          </div>
+          <button class="btn primary">Starten</button>
+        </article>
+        <article class="game-card" data-game="scenario">
+          <div class="game-emoji">🎭</div>
+          <h3>Szenario-Challenge</h3>
+          <p>Reale Situationen mit Folgen. Triff die richtige Entscheidung.</p>
+          <div class="game-meta">
+            <span class="chip">Schwer</span>
+            <span class="chip">+30 XP / Runde</span>
+          </div>
+          <button class="btn primary">Starten</button>
+        </article>
+      </div>
+    </section>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
