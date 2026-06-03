@@ -1,0 +1,17 @@
+{
+  "name": "Voice Home – Smarthome per Sprache",
+  "short_name": "Voice Home",
+  "description": "Sprachgesteuerter Smarthome-Assistent auf Basis von Claude Tool-Calling.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
